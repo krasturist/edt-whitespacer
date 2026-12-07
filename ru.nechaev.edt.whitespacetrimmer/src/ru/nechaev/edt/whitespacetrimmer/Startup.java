@@ -11,6 +11,10 @@ public final class Startup
     @Override
     public void earlyStartup()
     {
+        org.eclipse.core.resources.ResourcesPlugin.getWorkspace()
+            .addResourceChangeListener(new SubsystemSortListener(),
+                org.eclipse.core.resources.IResourceChangeEvent.POST_CHANGE);
+
         PlatformUI.getWorkbench().getDisplay().asyncExec(() -> {
             if (PlatformUI.getWorkbench().isClosing())
             {

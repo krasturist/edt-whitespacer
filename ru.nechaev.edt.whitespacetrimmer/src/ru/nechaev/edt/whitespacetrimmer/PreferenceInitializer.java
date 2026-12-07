@@ -12,5 +12,7 @@ public final class PreferenceInitializer
     {
         DefaultScope.INSTANCE.getNode(Activator.PLUGIN_ID)
             .put(PreferenceConstants.PATH_MARKER, PreferenceConstants.DEFAULT_PATH_MARKER);
+        DefaultScope.INSTANCE.getNode(Activator.PLUGIN_ID)
+            .putBoolean(PreferenceConstants.SORT_SUBSYSTEM_CONTENT, false);
     }
 }

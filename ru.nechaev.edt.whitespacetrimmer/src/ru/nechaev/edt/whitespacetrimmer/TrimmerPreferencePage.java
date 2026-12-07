@@ -1,5 +1,6 @@
 package ru.nechaev.edt.whitespacetrimmer;
 
+import org.eclipse.jface.preference.BooleanFieldEditor;
 import org.eclipse.jface.preference.FieldEditorPreferencePage;
 import org.eclipse.jface.preference.StringFieldEditor;
 import org.eclipse.ui.IWorkbench;
@@ -30,6 +31,8 @@ public final class TrimmerPreferencePage
         markerEditor.setEmptyStringAllowed(true);
 
         addField(markerEditor);
+        addField(new BooleanFieldEditor(PreferenceConstants.SORT_SUBSYSTEM_CONTENT,
+            "Сортировать теги content в файлах подсистем " + "(по подстроке пути)", getFieldEditorParent()));
     }
 
     @Override

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <site>
-   <feature url="features/ru.nechaev.edt.whitespacetrimmer.feature_1.0.0.202611051628.jar" id="ru.nechaev.edt.whitespacetrimmer.feature" version="1.0.0.202611051628">
-      <category name="edt-tools"/>
+   <feature url="features/ru.nechaev.edt.whitespacetrimmer.feature_2.0.0.202612081041.jar" id="ru.nechaev.edt.whitespacetrimmer.feature" version="2.0.0.202612081041">
+      <category name="EDT_Tools"/>
    </feature>
-   <category-def name="edt-tools" label="EDT Tools"/>
+   <category-def name="EDT_Tools" label="EDT Tools"/>
 </site>

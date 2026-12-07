@@ -7,7 +7,7 @@ public final class PreferenceConstants
 
     // Кириллическое "рт_".
     public static final String DEFAULT_PATH_MARKER = "\u0440\u0442_";
-
+    public static final String SORT_SUBSYSTEM_CONTENT = "sortSubsystemContent";
     private PreferenceConstants()
     {
     }

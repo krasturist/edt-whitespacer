@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>EDT Whitespace Trimmer — выборочная очистка кода</title>
 
   <style>
@@ -14,65 +13,35 @@
       color: #243042;
       background: #f4f6f8;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 40px 20px;
-    }
-
+    * { box-sizing: border-box; }
+    body { max-width: 920px; margin: 0 auto; padding: 40px 20px; }
     main {
       padding: 36px;
       background: #fff;
       border: 1px solid #e2e7ed;
       border-radius: 16px;
     }
-
-    h1,
-    h2 {
-      line-height: 1.25;
-      color: #152238;
-    }
-
-    h1 {
-      margin-top: 0;
-      font-size: clamp(26px, 5vw, 38px);
-    }
-
-    h2 {
-      margin-top: 32px;
-      font-size: 23px;
-    }
-
-    a {
-      color: #1769aa;
-      text-underline-offset: 3px;
-    }
-
+    h1, h2 { line-height: 1.25; color: #152238; }
+    h1 { margin-top: 0; font-size: clamp(26px, 5vw, 38px); }
+    h2 { margin-top: 32px; font-size: 23px; }
+    a { color: #1769aa; text-underline-offset: 3px; }
     code {
       padding: 2px 6px;
       border-radius: 4px;
       background: #edf1f5;
       overflow-wrap: anywhere;
     }
-
     .repository-url {
       display: block;
       padding: 16px;
       border: 1px solid #dce4ed;
       border-radius: 8px;
     }
-
     .note {
       padding: 14px 18px;
       border-left: 4px solid #e6a23c;
       background: #fff8eb;
     }
-
     .publication {
       margin-top: 32px;
       padding: 24px;
@@ -80,18 +49,13 @@
       border-radius: 12px;
       background: #fafbfc;
     }
-
-    .publication h2 {
-      margin-top: 16px;
-    }
-
+    .publication h2 { margin-top: 16px; }
     .infostart-logo {
       display: block;
       width: 220px;
       max-width: 100%;
       height: auto;
     }
-
     footer {
       margin-top: 28px;
       padding-top: 20px;
@@ -99,15 +63,9 @@
       font-size: 14px;
       color: #5c6878;
     }
-
     @media (max-width: 600px) {
-      body {
-        padding: 16px 12px;
-      }
-
-      main {
-        padding: 24px 18px;
-      }
+      body { padding: 16px 12px; }
+      main { padding: 24px 18px; }
     }
   </style>
 </head>
@@ -117,77 +75,75 @@
     <h1>EDT Whitespace Trimmer</h1>
 
     <p>
-      Плагин для 1C:EDT, который удаляет пробелы и табуляции
-      в конце строк при сохранении выбранных файлов.
+      Плагин для 1C:EDT, который при сохранении выбранных файлов
+      удаляет пробелы и табуляции в конце строк. Дополнительно
+      он может сортировать состав подсистем.
     </p>
 
     <p>
       Область обработки задаётся подстрокой в полном пути файла.
       Например, можно указать префикс собственных объектов
-      <code>demo_</code> и не применять очистку к остальным модулям.
+      <code>demo_</code> и не затрагивать остальные модули.
     </p>
 
-    <h2>Установка</h2>
+    <h2>Возможности</h2>
+    <ul>
+      <li>
+        Удаление пробелов и табуляций в конце строк
+        в файлах, путь которых содержит заданную подстроку.
+      </li>
+      <li>
+        Необязательная сортировка тегов <code>&lt;content&gt;</code>
+        в файлах подсистем по алфавиту. Это помогает уменьшить
+        число конфликтов при объединении веток.
+      </li>
+    </ul>
 
+    <h2>Установка</h2>
     <ol>
-      <li>
-        Откройте в EDT
-        «Справка → Установить новое ПО…».
-      </li>
-      <li>
-        Нажмите «Добавить…» и укажите адрес сайта обновлений:
-      </li>
+      <li>Откройте в EDT «Справка → Установить новое ПО…».</li>
+      <li>Нажмите «Добавить…» и укажите адрес сайта обновлений:</li>
     </ol>
 
     <code class="repository-url">https://krasturist.github.io/edt-whitespacer/</code>
 
     <ol start="3">
-      <li>
-        Выберите
-        «EDT Tools → EDT Whitespace Trimmer».
-      </li>
-      <li>
-        Завершите установку и перезапустите EDT.
-      </li>
+      <li>Выберите «EDT Tools → EDT Whitespace Trimmer».</li>
+      <li>Завершите установку и перезапустите EDT.</li>
     </ol>
 
     <p class="note">
       Если список компонентов не загрузился, откройте
-      «Окно → Параметры → Установка/обновление →
-      Доступные сайты ПО», выберите сайт и нажмите
-      «Перезагрузить / Reload».
+      «Окно → Параметры → Установка/обновление → Доступные сайты ПО»,
+      выберите сайт и нажмите «Перезагрузить / Reload».
     </p>
 
     <h2>Настройка</h2>
-
     <p>
-      Откройте
-      «Окно → Параметры → EDT Whitespace Trimmer».
-      В поле «Подстрока в пути файла» укажите признак,
-      по которому нужно выбирать файлы, например
-      <code>demo_</code>.
+      Откройте «Окно → Параметры → EDT Whitespace Trimmer».
     </p>
-
     <ul>
       <li>
-        Проверяется полный путь файла, а не только его имя.
+        В поле «Подстрока в пути файла» укажите признак отбора,
+        например <code>demo_</code>.
       </li>
       <li>
-        Регистр учитывается.
+        Проверяется полный путь файла, регистр учитывается.
       </li>
       <li>
-        Пустое поле или строка только из пробелов
-        отключает очистку.
+        Пустое поле или строка только из пробелов отключает обработку.
       </li>
       <li>
-        Изменение фильтра применяется при следующем сохранении.
+        Флажок сортировки <code>&lt;content&gt;</code> в подсистемах
+        по умолчанию выключен. Он использует тот же фильтр по пути.
+      </li>
+      <li>
+        Изменения применяются при следующем сохранении, перезапуск
+        EDT не нужен.
       </li>
     </ul>
 
     <section class="publication" aria-labelledby="publication-title">
-      <!-- Замените https://infostart.ru/1c/articles/2839224/
-           на адрес публикации в обоих местах этого блока. -->
-
       <a href="https://infostart.ru/1c/articles/2839224/">
         <img
           class="infostart-logo"
